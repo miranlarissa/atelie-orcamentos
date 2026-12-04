@@ -1,0 +1,273 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ateliê Orçamentos</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#b0215c"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23b0215c%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2216%22 fill=%22none%22 stroke=%22white%22 stroke-width=%225%22 stroke-dasharray=%226 5%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+html,body{margin:0}
+/* VOICE everyday, ferramenta de trabalho de uma artesã
+   IDEA caderno de ateliê: etiqueta de preço costurada, linhas de bordado
+   PICTURE barra de composição do preço (materiais, mão de obra, fixos, taxas, lucro) em cada produto
+   COLOUR fundo branco, tinta escura, framboesa (linha de bordar) dominante, verde-linha de apoio, mostarda de destaque
+   TYPE Nunito (mesmo do Controle de Exames)
+   LAYOUT barra lateral + conteúdo como o app de exames; no celular, abas no topo e tudo empilhado */
+:root{color-scheme:light dark;--bg:light-dark(#f7f3f5,#181216);--cd:light-dark(#fff,#221a1f);--tx:light-dark(#241a20,#f1e8ec);--mu:light-dark(#6f5f68,#b3a1ab);--bd:light-dark(#eadfe4,#3a2c34);--ac:light-dark(#b0215c,#ff6fa3);--ak:light-dark(#fbe6ee,#3d1f2c);--on:light-dark(#fff,#2a0614);--g:light-dark(#1f7a6a,#4fd1b5);--gk:light-dark(#e2f3ef,#16332d);--y:light-dark(#c98a00,#f5c04a);--rd:light-dark(#b42318,#ff8a80);--s1:light-dark(#b0215c,#ff6fa3);--s2:light-dark(#e07aa0,#c24f7c);--s3:light-dark(#c9a3b5,#8a6878);--s4:light-dark(#9aa0a6,#6b7076);--s5:light-dark(#1f7a6a,#4fd1b5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Nunito,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+.app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
+nav{background:var(--cd);border-right:1px solid var(--bd);padding:20px 10px}
+.logo{font-weight:800;font-size:18px;padding:4px 12px 4px;color:var(--ac)}
+.logo+small{display:block;padding:0 12px 18px;color:var(--mu);font-size:13px}
+nav button{display:block;width:100%;text-align:left;border:0;background:none;padding:11px 12px;border-radius:10px;margin-bottom:3px;color:var(--mu);font-weight:700}
+nav button.on{background:var(--ak);color:var(--ac)}
+main{padding:24px max(28px,env(safe-area-inset-right,0px)) 40px 28px;max-width:1180px;width:100%}
+h1{font-size:30px;line-height:1.1;letter-spacing:-.02em;margin:0;font-weight:800}h3{font-size:16px;margin:0 0 10px;font-weight:800}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.kp{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:14px}.kp small{color:var(--mu);display:block;font-size:13px}.kp b{font-size:24px;font-weight:800;white-space:nowrap}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-bottom:14px}.g2>.card{margin:0}
+button,input,select,textarea{font:inherit;color:var(--tx)}
+button{border:1px solid var(--bd);background:var(--cd);border-radius:10px;padding:8px 14px;cursor:pointer;min-height:40px}
+button:hover{border-color:var(--ac)}
+button:disabled,input:disabled{opacity:.4;cursor:not-allowed}
+.pb{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:800}
+.sm{min-height:32px;padding:4px 10px;font-size:13px}
+input,select,textarea{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:8px 10px;width:100%;font-size:16px}
+textarea{min-height:80px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);outline-offset:1px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}
+th{font-size:13px;color:var(--mu);text-align:left;padding:8px;border-bottom:1px solid var(--bd);font-weight:700;white-space:nowrap}
+td{padding:8px;border-bottom:1px solid var(--bd);vertical-align:middle}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.cl{cursor:pointer}tr.cl:hover td{background:var(--ak)}
+tr.sub td{background:var(--bg);font-size:14px}
+.bg{display:inline-block;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.ok{background:var(--gk);color:var(--g)}.wa{background:color-mix(in srgb,var(--y) 18%,transparent);color:var(--y)}.bad{background:color-mix(in srgb,var(--rd) 14%,transparent);color:var(--rd)}
+.fl{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.fl>*{flex:1 1 140px}.fl>button{flex:0 0 auto}
+.hr{display:grid;grid-template-columns:minmax(0,150px) 1fr 70px;gap:8px;align-items:center;margin:8px 0}
+.bt{background:var(--bg);border-radius:6px;height:12px}.bt b{display:block;height:100%;background:var(--g);border-radius:6px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;justify-content:center;align-items:flex-start;padding:calc(20px + env(safe-area-inset-top,0px)) 12px 20px;overflow:auto;z-index:20}.ov:empty{display:none}
+.md{background:var(--cd);border-radius:16px;padding:20px;width:100%;max-width:620px}
+.md h1{font-size:24px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:14px 0}
+label{display:block;font-size:13px;color:var(--mu);font-weight:600}label input,label select,label textarea{margin-top:3px}
+.mu{color:var(--mu)}.bn{background:var(--ak);color:var(--ac);padding:10px 14px;border-radius:10px;margin-bottom:14px;font-weight:600}
+.calc{background:var(--gk);color:var(--g);border-radius:10px;padding:8px 12px;font-weight:700}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.pc{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:16px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:0}
+.pc:hover{border-color:var(--ac)}.pc b{font-size:17px}.pc .pr{font-size:24px;font-weight:800;color:var(--ac)}
+.tag{border:1.5px dashed var(--ac);border-radius:12px;padding:16px;position:relative}
+.tag::before{content:"";position:absolute;top:12px;right:14px;width:12px;height:12px;border-radius:50%;border:2px solid var(--ac)}
+.big{font-size:clamp(34px,6vw,48px);font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--ac);white-space:nowrap}
+.bar{display:flex;height:34px;border-radius:9px;overflow:hidden;margin:14px 0 8px;background:var(--bg)}
+.bar span{display:block;height:100%}
+.leg{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:13px}.leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.lines{display:grid;grid-template-columns:1fr auto;gap:4px 0;margin-top:12px}.lines span:nth-child(even){padding-left:12px}
+.pl{display:grid;gap:14px;margin-bottom:14px;align-items:start}.pl>.card{margin:0}
+@media(min-width:1000px){.pl{grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr)}}.lines span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lines .t{font-weight:800;border-top:1px solid var(--bd);padding-top:6px}
+.it{display:grid;grid-template-columns:minmax(0,2fr) 64px 86px minmax(0,2fr) 84px 36px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--bd)}
+.it.h{font-size:13px;color:var(--mu);font-weight:700}
+.fi{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--bd)}.fi>span{flex:1 1 160px;overflow-wrap:anywhere}
+a{color:var(--ac)}
+.nm{font-size:24px;font-weight:800;border-color:transparent;background:transparent;padding:4px 6px;margin-left:-6px}
+.nm:hover{border-color:var(--bd)}
+.st{font-size:13px;color:var(--mu)}
+@media(max-width:760px){.app{grid-template-columns:1fr}nav{display:flex;gap:6px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--bd);padding:8px max(12px,env(safe-area-inset-left,0px))}.logo,.logo+small{display:none}nav button{width:auto;white-space:nowrap;margin:0}main{padding:16px max(16px,env(safe-area-inset-right,0px)) 32px max(16px,env(safe-area-inset-left,0px))}h1{font-size:26px}
+.it{grid-template-columns:1fr 1fr;row-gap:6px}.it.h{display:none}.it>:first-child{grid-column:1/-1}.it .ic{grid-column:1/-1}.it>.n{text-align:left;align-self:center}.it>button{justify-self:end}
+table{font-size:14px}th,td{padding:7px 5px}.hide-s{display:none}}
+</style></head><body>
+<div class="app"><nav><div class="logo">✂ Ateliê Orçamentos</div><small id="mode">Carregando…</small>
+<button data-v="prod" onclick="nav('prod')">Produtos</button>
+<button data-v="prec" onclick="nav('prec')">Precificação</button>
+<button data-v="cfg" onclick="nav('cfg')">Configurações</button></nav>
+<main id="main"><p class="mu">Carregando seus dados…</p></main></div>
+<div id="ov" class="ov" onclick="if(event.target===this)closeM()"></div>
+<script>
+{
+const $=s=>document.querySelector(s),J=a=>a.join(''),
+esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
+R=v=>(isFinite(v)?+v:0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),
+R4=v=>(+v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:2,maximumFractionDigits:4}),
+P=v=>(isFinite(v)?v*100:0).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%',
+num=v=>(+v||0).toLocaleString('pt-BR',{maximumFractionDigits:3}),
+uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7),
+hoje=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())},
+dmy=d=>d?d.split('-').reverse().join('/'):'',
+key=s=>String(s||'').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+/* unidades: [unidade base, fator] */
+const UN0={m:['m',1],cm:['m',.01],g:['g',1],kg:['g',1000],ml:['ml',1],l:['ml',1000],un:['un',1],par:['par',1],novelo:['novelo',1],meada:['meada',1],cone:['cone',1],folha:['folha',1],pacote:['pacote',1]};
+let UN=UN0,UL=Object.keys(UN0);const setUN=()=>{UN=S.cfg.un&&Object.keys(S.cfg.un).length?S.cfg.un:UN0;UL=Object.keys(UN)},U=u=>UN[u]||[u,1],compat=u=>UL.filter(x=>UN[x][0]==U(u)[0]),base=u=>U(u)[0],fac=u=>+U(u)[1]||1;
+const CFG0={valorHora:20,fixosMes:150,horasMes:120,taxa:0,imposto:0,margem:.4};
+const LK='atelie_orcamentos_v1';
+let S={precos:{},produtos:{},cfg:{...CFG0}},db=null,assets=null,dl=null,view='prod',cur=null,open={};const tmr={},F={q:'',l:''};window.F=F;
+
+/* ---------- armazenamento: banco do artifact quando houver, senão este navegador ---------- */
+let idbP=null;const IDB=()=>idbP||(idbP=new Promise((ok,er)=>{const r=indexedDB.open('atelie',1);r.onupgradeneeded=()=>{r.result.createObjectStore('kv');r.result.createObjectStore('files')};r.onsuccess=()=>ok(r.result);r.onerror=()=>er(r.error)}));
+const tx=(st,mode,fn)=>IDB().then(d=>new Promise((ok,er)=>{const t=d.transaction(st,mode),q=fn(t.objectStore(st));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>er(t.error)}));
+let svT;function saveLocal(){try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}clearTimeout(svT);svT=setTimeout(()=>tx('kv','readwrite',o=>o.put(JSON.parse(JSON.stringify(S)),'estado')).then(()=>toast('Salvo neste aparelho')).catch(()=>toast('Erro ao salvar!')),300)}
+assets={upload:async f=>{const id=uid();await tx('files','readwrite',o=>o.put({blob:f,nome:f.name},id));return{id,sizeBytes:f.size}},delete:id=>tx('files','readwrite',o=>o.delete(id)),get:id=>tx('files','readonly',o=>o.get(id))};
+dl={save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}};
+function loadLocal(){try{const r=JSON.parse(localStorage.getItem(LK));if(r&&r.precos)S={precos:r.precos,produtos:r.produtos||{},cfg:{...CFG0,...r.cfg}}}catch(e){}}
+function put(col,id,data){if(col=='config')S.cfg=data;else S[col][id]=data;saveLocal();
+  if(!db)return;clearTimeout(tmr[col+id]);tmr[col+id]=setTimeout(()=>{(col=='config'?db.doc('config/geral'):db.collection(col).doc(id)).set(JSON.parse(JSON.stringify(data))).catch(e=>toast('Não salvou na nuvem: '+(e&&e.code||'erro')))},500)}
+function del(col,id){delete S[col][id];saveLocal();if(db)db.collection(col).doc(id).delete().catch(()=>{})}
+function toast(t){const m=$('#mode');if(m)m.textContent=t}
+
+/* ---------- cálculos ---------- */
+function ppu(p){const q=(+p.qtd||0)*fac(p.un);return q>0?(+p.preco||0)/q:Infinity}
+function materiais(){const M={};Object.entries(S.precos).forEach(([id,p])=>{const k=key(p.material)+'|'+base(p.un);(M[k]=M[k]||{nome:p.material,base:base(p.un),un:p.un,L:[]}).L.push({...p,id,v:ppu(p)})});
+  Object.values(M).forEach(m=>{m.L.sort((a,b)=>a.v-b.v);m.min=m.L[0];m.max=m.L[m.L.length-1]});return Object.values(M).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'))}
+function melhor(nome,un){const k=key(nome),b=base(un);let best=null;Object.values(S.precos).forEach(p=>{if(key(p.material)==k&&base(p.un)==b){const v=ppu(p);if(!best||v<best.v)best={...p,v}}});return best}
+function opcoes(nome,un){const k=key(nome),b=base(un),L={};Object.entries(S.precos).forEach(([id,p])=>{if(key(p.material)==k&&base(p.un)==b){const o=L[p.loja];if(!o||(p.data||'')>(o.data||''))L[p.loja]={...p,id,v:ppu(p)}}});return Object.values(L).sort((a,b)=>a.v-b.v)}
+function custo(pr){const c=S.cfg,its=(pr.itens||[]).map(i=>{const op=i.material?opcoes(i.material,i.un):[],b=op.find(o=>o.loja==i.loja)||(op.length==1?op[0]:null),q=(+i.qtd||0)*fac(i.un);return{...i,op,b,c:b?q*b.v:0}});
+  const mat=its.reduce((a,i)=>a+i.c,0),h=+pr.horas||0,mo=h*(+c.valorHora||0),fx=c.horasMes>0?h*(+c.fixosMes||0)/c.horasMes:0;
+  return{its,mat,mo,fx,tot:mat+mo+fx,falta:its.filter(i=>i.material&&!i.b).length,semPreco:its.filter(i=>i.material&&!i.op.length).length,tx:((+c.taxa||0)+(+c.imposto||0))/100}}
+const precoPara=(C,m)=>{const d=1-m-C.tx;return d>0?C.tot/d:NaN};
+
+/* ---------- navegação ---------- */
+window.nav=v=>{view=v;cur=null;go()};
+function go(){setUN();document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==view));
+  if(view=='prod'&&cur)prodV();else({prod:prodsV,prec:precV,cfg:cfgV})[view]();window.scrollTo(0,0)}
+window.closeM=()=>{$('#ov').innerHTML=''};
+const temEx=()=>Object.values(S.precos).some(p=>p.ex)||Object.values(S.produtos).some(p=>p.ex);
+const banner=()=>temEx()?'<div class="bn">Há dados de exemplo (lojas, preços e produtos fictícios) para mostrar como funciona. Apague em Configurações quando for usar de verdade.</div>':'';
+
+/* ---------- Precificação ---------- */
+function precV(){const M=materiais(),lojas=[...new Set(Object.values(S.precos).map(p=>p.loja))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  const placar={};M.forEach(m=>{if(m.L.length>1)placar[m.min.loja]=(placar[m.min.loja]||0)+1});const pl=Object.entries(placar).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...pl.map(x=>x[1]));
+  const eco=M.reduce((a,m)=>a+(m.L.length>1&&isFinite(m.max.v)?1-m.min.v/m.max.v:0),0)/Math.max(1,M.filter(m=>m.L.length>1).length);
+  $('#main').innerHTML=`<div class="top"><h1>Precificação</h1><button class="pb" onclick="precF()">+ Novo preço</button></div>${banner()}
+  <div class="kpis"><div class="kp"><small>Materiais</small><b>${M.length}</b></div><div class="kp"><small>Lojas</small><b>${lojas.length}</b></div><div class="kp"><small>Preços anotados</small><b>${Object.keys(S.precos).length}</b></div><div class="kp"><small>Economia média na loja mais barata</small><b>${P(eco)}</b></div></div>
+  <div class="card"><h3>Loja mais barata por material</h3><p class="mu" style="margin-top:-6px">O preço é comparado por unidade (por metro, por unidade, por grama), mesmo que as embalagens sejam diferentes. Toque num material para ver todas as lojas.</p>
+  <div class="fl"><input id="fq" placeholder="Buscar material" value="${esc(F.q)}" oninput="F.q=this.value;precT()"><select onchange="F.l=this.value;precT()"><option value="">Todas as lojas</option>${J(lojas.map(l=>`<option ${F.l==l?'selected':''}>${esc(l)}</option>`))}</select></div><div class="tw" id="pt"></div></div>
+  <div class="card"><h3>Quem ganha mais vezes no preço</h3><p class="mu" style="margin-top:-6px">Quantos materiais cada loja tem mais barato (só conta material com 2 ou mais lojas).</p>${pl.length?J(pl.map(([l,q])=>`<div class="hr"><span>${esc(l)}</span><div class="bt"><b style="width:${q/mx*100}%"></b></div><span class="n">${q} ${q>1?'itens':'item'}</span></div>`)):'<p class="mu">Anote o mesmo material em duas lojas para comparar.</p>'}</div>`;precT()}
+window.precT=()=>{const q=key(F.q),M=materiais().filter(m=>(!q||key(m.nome).includes(q))&&(!F.l||m.L.some(x=>x.loja==F.l)));
+  $('#pt').innerHTML=M.length?`<table><thead><tr><th>Material<th>Mais barata<th class="n">Preço por unid.<th class="hide-s">Mais cara<th class="n">Diferença</thead><tbody>${J(M.map(m=>{const k=key(m.nome)+m.base,d=m.L.length>1?1-m.min.v/m.max.v:0;
+  return `<tr class="cl" data-k="${esc(k)}" onclick="tgM(this.dataset.k)"><td><b>${esc(m.nome)}</b> <span class="st">${m.L.length} ${m.L.length>1?'lojas':'loja'}</span><td><span class="bg ok">${esc(m.min.loja)}</span><td class="n">${R4(m.min.v)}/${esc(m.base)}<td class="hide-s">${m.L.length>1?esc(m.max.loja)+' <span class="st">'+R4(m.max.v)+'</span>':'-'}<td class="n">${d>0?'<span class="bg wa">'+P(d)+' mais barato</span>':'-'}`+
+  (open[k]?J(m.L.map(x=>`<tr class="sub"><td>${esc(x.loja)}${x.obs?' <span class="st">'+esc(x.obs)+'</span>':''}<td>${num(x.qtd)} ${esc(x.un)} por ${R(x.preco)}<td class="n">${R4(x.v)}/${esc(m.base)}<td class="hide-s st">${dmy(x.data)}<td class="n"><button class="sm" data-id="${x.id}" onclick="precF(this.dataset.id)">Editar</button>`)):'')}))}</tbody></table>`
+  :`<p class="mu">${Object.keys(S.precos).length?'Nenhum material com esse filtro.':'Nenhum preço anotado ainda. Use "+ Novo preço" para começar, ou carregue os exemplos em Configurações.'}</p>`};
+window.tgM=k=>{open[k]=!open[k];precT()};
+window.precF=(id,mat)=>{const p=id?S.precos[id]:{loja:F.l||'',material:mat||'',qtd:1,un:'un',preco:'',data:hoje(),obs:''};
+  if(!id&&mat){const b=melhor(mat,'un')||Object.values(S.precos).find(x=>key(x.material)==key(mat));if(b)p.un=b.un}
+  const lojas=[...new Set(Object.values(S.precos).map(x=>x.loja))],mats=[...new Set(Object.values(S.precos).map(x=>x.material))];
+  $('#ov').innerHTML=`<div class="md"><h1>${id?'Editar preço':'Novo preço'}</h1><div class="fg">
+  <label>Loja<input id="f_loja" list="dl_l" value="${esc(p.loja)}" placeholder="Ex.: Armarinho do Centro"></label>
+  <label>Material<input id="f_mat" list="dl_m" value="${esc(p.material)}" placeholder="Ex.: Tecido tricoline" onchange="unSug()"></label>
+  <label>Quantidade na embalagem<input id="f_qtd" type="number" min="0" step="any" value="${esc(p.qtd)}" oninput="pcalc()"></label>
+  <label>Unidade<select id="f_un" onchange="pcalc()">${J(UL.map(u=>`<option value="${esc(u)}" ${u==p.un?'selected':''}>${esc(u)}</option>`))}</select></label>
+  <label>Preço pago (R$)<input id="f_pr" type="number" min="0" step="0.01" value="${esc(p.preco)}" oninput="pcalc()"></label>
+  <label>Data<input id="f_dt" type="date" value="${esc(p.data)}"></label></div>
+  <label>Observação (marca, cor, link)<input id="f_obs" value="${esc(p.obs)}"></label>
+  <datalist id="dl_l">${J(lojas.map(l=>`<option value="${esc(l)}">`))}</datalist><datalist id="dl_m">${J(mats.map(l=>`<option value="${esc(l)}">`))}</datalist>
+  <p class="calc" id="pc"></p><p id="er" class="mu"></p>
+  <div class="fl"><button class="pb" onclick="precS('${id||''}')">Salvar</button><button onclick="closeM()">Cancelar</button>${id?`<button onclick="precD(this,'${id}')">Excluir</button>`:''}</div></div>`;pcalc()};
+window.unSug=()=>{const m=$('#f_mat').value,x=Object.values(S.precos).find(p=>key(p.material)==key(m));if(x)$('#f_un').value=x.un;pcalc()};
+window.pcalc=()=>{const p={qtd:$('#f_qtd').value,un:$('#f_un').value,preco:$('#f_pr').value},v=ppu(p),b=base(p.un);
+  const m=$('#f_mat').value,o=m&&melhor(m,p.un);let t=isFinite(v)&&p.preco!==''?`Sai a ${R4(v)} por ${b}`:'Informe quantidade e preço para ver o preço por unidade.';
+  if(o&&isFinite(v)&&p.preco!=='')t+=v<o.v?` · mais barato que ${o.loja} (${R4(o.v)})`:v>o.v?` · ${o.loja} vende por ${R4(o.v)}`:'';$('#pc').textContent=t};
+window.precS=id=>{const g=k=>$('#f_'+k).value.trim(),o={loja:g('loja'),material:g('mat'),qtd:+g('qtd')||0,un:g('un'),preco:+g('pr')||0,data:g('dt'),obs:g('obs')};
+  if(!o.loja||!o.material||!o.qtd){$('#er').textContent='Preencha loja, material e quantidade.';return}put('precos',id||uid(),o);closeM();go()};
+window.precD=(b,id)=>{if(!b.dataset.c){b.dataset.c=1;b.textContent='Confirmar exclusão';return}del('precos',id);closeM();go()};
+
+/* ---------- Produtos ---------- */
+function prodsV(){const L=Object.entries(S.produtos).sort((a,b)=>(a[1].nome||'').localeCompare(b[1].nome||'','pt-BR')),m=+S.cfg.margem||0;
+  $('#main').innerHTML=`<div class="top"><h1>Produtos</h1><button class="pb" onclick="prodN()">+ Novo produto</button></div>${banner()}
+  ${L.length?`<div class="pg">${J(L.map(([id,p])=>{const C=custo(p),pv=+p.preco||precoPara(C,m);return `<button class="pc" data-id="${id}" onclick="openP(this.dataset.id)"><span class="st">${esc(p.cat||'Sem categoria')} · <u>abrir e editar</u></span><b>${esc(p.nome||'Sem nome')}</b><span class="mu">Custo ${R(C.tot)}${C.falta?` · <span class="bg wa">${C.falta} sem loja</span>`:''}</span><span class="pr">${isFinite(pv)?R(pv):'—'}</span><span class="st">${p.preco?'preço definido por você':'sugerido com '+P(m)+' de lucro'} · ${(p.moldes||[]).length} moldes · ${(p.videos||[]).length} vídeos</span></button>`}))}</div>`
+  :'<div class="card"><p>Nenhum produto ainda.</p><p class="mu">Cadastre os materiais e preços em Precificação, depois crie o produto e diga quanto de cada material ele usa.</p></div>'}`}
+window.prodN=()=>{const id=uid();put('produtos',id,{nome:'Novo produto',cat:'',horas:1,itens:[{material:'',qtd:1,un:'un'}],moldes:[],videos:[],obs:'',preco:0});cur=id;go()};
+window.openP=id=>{cur=id;go()};window.back=()=>{cur=null;go()};
+const PR=()=>S.produtos[cur];
+const sv=()=>put('produtos',cur,PR());
+window.pf=(k,v)=>{PR()[k]=v;sv();if(k!='nome'&&k!='cat'&&k!='obs')calcV()};
+window.itF=(i,k,v)=>{const it=PR().itens[i];if(k=='loja'&&v=='__novo'){precF('',it.material);return}it[k]=v;if(k=='material'){it.loja='';const b=Object.values(S.precos).find(p=>key(p.material)==key(v));if(b&&base(b.un)!=base(it.un))it.un=b.un}sv();prodV(1)};
+window.itA=()=>{PR().itens.push({material:'',qtd:1,un:'un'});sv();prodV(1)};
+window.itD=i=>{PR().itens.splice(i,1);sv();prodV(1)};
+function prodV(keep){const p=PR();if(!p){cur=null;return prodsV()}const C=custo(p),mats=materiais();
+  const html=`<div class="top"><button onclick="back()">← Produtos</button><button onclick="prodD(this)">Excluir produto</button></div>${p.ex?banner():''}
+  <div class="card"><h1 style="font-size:26px">Editar produto</h1><p class="st" style="margin:4px 0 0">Tudo aqui pode ser alterado a qualquer momento. As mudanças são salvas sozinhas.</p><div class="fg" style="margin-bottom:0"><label>Nome do produto<input value="${esc(p.nome)}" onchange="pf('nome',this.value.trim()||'Sem nome')"></label><label>Categoria<input list="dl_c" value="${esc(p.cat)}" placeholder="Ex.: Necessaire, Toalha, Bastidor" onchange="pf('cat',this.value.trim())"></label><label>Horas de trabalho por peça<input type="number" min="0" step="0.25" value="${esc(p.horas)}" onchange="pf('horas',+this.value||0)"></label></div>
+  <datalist id="dl_c">${J([...new Set(Object.values(S.produtos).map(x=>x.cat).filter(Boolean))].map(c=>`<option value="${esc(c)}">`))}</datalist></div>
+  <div class="card"><h3>Materiais usados em uma peça</h3><p class="mu" style="margin-top:-6px">Escolha em qual loja comprou (ou vai comprar) cada material. Vale o preço mais recente anotado para essa loja em Precificação. A lista mostra as lojas da mais barata para a mais cara.</p>
+  <div class="it h"><span>Material</span><span>Qtd.</span><span>Unid.</span><span>Loja</span><span class="n">Custo</span><span></span></div>
+  ${J(C.its.map((i,n)=>`<div class="it"><input list="dl_mt" value="${esc(i.material)}" placeholder="Escolha ou digite" onchange="itF(${n},'material',this.value.trim())"><input type="number" min="0" step="any" value="${esc(i.qtd)}" onchange="itF(${n},'qtd',+this.value||0)"><select onchange="itF(${n},'un',this.value)">${J((i.b?compat(i.b.un):UL).map(u=>`<option value="${esc(u)}" ${u==i.un?'selected':''}>${esc(u)}</option>`))}</select><span class="ic">${i.op.length?`<select onchange="itF(${n},'loja',this.value)" style="${i.b?'':'border-color:var(--y)'}"><option value="">Escolha a loja…</option>${J(i.op.map((o,j)=>`<option value="${esc(o.loja)}" ${i.b&&i.b.loja==o.loja?'selected':''}>${esc(o.loja)} · ${R4(o.v)}/${esc(base(o.un))}${j==0&&i.op.length>1?' (mais barata)':''}</option>`))}<option value="__novo">+ anotar preço de outra loja</option></select>`:i.material?`<button class="sm" data-m="${esc(i.material)}" onclick="precF('',this.dataset.m)">+ anotar preço</button>`:''}</span><span class="n"><b>${R(i.c)}</b></span><button class="sm" onclick="itD(${n})" aria-label="Remover">✕</button></div>`))}
+  <datalist id="dl_mt">${J(mats.map(m=>`<option value="${esc(m.nome)}">`))}</datalist>
+  <div class="fl" style="margin-top:10px"><button onclick="itA()">+ Material</button></div></div>
+  <div class="pl"><div class="card"><h3>Simulações de lucro</h3><p class="mu" style="margin-top:-6px">Quanto cobrar para sobrar cada porcentagem do preço como lucro, depois de pagar materiais, seu tempo, os custos fixos${C.tx?' e as taxas':''}. Toque numa linha para usar esse preço.</p><div class="tw" id="sim"></div></div>
+  <div class="card tag"><div id="calc"></div><label style="margin-top:14px">Quanto você quer cobrar? (deixe vazio para usar a sugestão)<input id="pv" type="number" min="0" step="0.5" value="${+p.preco||''}" oninput="setPv(this.value)"></label></div></div>
+  <div class="g2"><div class="card"><h3>Moldes (PDF)</h3><div id="mol"></div>${assets?`<label class="fl" style="margin-top:10px"><span style="flex:1 1 auto;align-self:center">Enviar PDF de molde</span><input type="file" accept="application/pdf,.pdf" multiple onchange="molUp(this)" style="flex:1 1 220px"></label><p id="mst" class="st"></p>`:`<p class="st">Para enviar moldes, abra o app no claude.ai com acesso de edição.</p>`}</div>
+  <div class="card"><h3>Vídeos e links de aula</h3><div id="vid"></div><div class="fl" style="margin-top:10px"><input id="vt" placeholder="Título (ex.: Necessaire box)"><input id="vu" placeholder="https://…" inputmode="url"><button class="pb" onclick="vidA()">Adicionar</button></div><p id="vst" class="st"></p></div></div>
+  <div class="card"><h3>Anotações</h3><textarea placeholder="Medidas, cores, tamanho do tecido, dicas…" onchange="pf('obs',this.value)">${esc(p.obs)}</textarea></div>`;
+  const y=window.scrollY;$('#main').innerHTML=html;if(keep)window.scrollTo(0,y);calcV();filesV()}
+function calcV(){const p=PR(),C=custo(p),m=+S.cfg.margem||0,sug=precoPara(C,m),pv=+p.preco||0,ef=pv||sug,tx=ef*C.tx,lu=ef-C.tot-tx;
+  const seg=[['Materiais',C.mat,'--s1'],['Mão de obra',C.mo,'--s2'],['Custos fixos',C.fx,'--s3'],['Taxas',tx,'--s4'],['Lucro',Math.max(0,lu),'--s5']],tot=Math.max(ef,C.tot+tx,1e-9);
+  $('#calc').innerHTML=`<h3>Preço de venda</h3><div class="big">${isFinite(ef)?R(ef):'—'}</div><p class="st" style="margin:4px 0 0">${pv?'Preço que você definiu':'Sugestão com '+P(m)+' de lucro (muda em Configurações)'}</p>
+  <div class="bar">${J(seg.map(([n,v,c])=>v>0?`<span style="width:${v/tot*100}%;background:var(${c})" title="${n}: ${R(v)}"></span>`:''))}</div>
+  <div class="leg">${J(seg.map(([n,v,c])=>`<span><i style="background:var(${c})"></i>${n}</span>`))}</div>
+  <div class="lines"><span>Materiais</span><span>${R(C.mat)}</span><span>Mão de obra (${num(p.horas)} h × ${R(S.cfg.valorHora)})</span><span>${R(C.mo)}</span><span>Custos fixos rateados</span><span>${R(C.fx)}</span><span class="t">Custo total</span><span class="t">${R(C.tot)}</span>${C.tx?`<span>Taxas e imposto (${P(C.tx)})</span><span>${R(tx)}</span>`:''}<span class="t">Lucro por peça</span><span class="t" style="color:var(${lu<0?'--rd':'--g'})">${R(lu)} · ${P(ef?lu/ef:0)}</span></div>
+  ${C.falta?`<p class="bg wa" style="margin-top:10px">${C.falta} ${C.falta>1?'materiais':'material'} sem loja escolhida, custo incompleto</p>`:''}`;
+  const pi=$('#pv');if(pi)pi.placeholder=isFinite(sug)?sug.toFixed(2):'';$('#sim').innerHTML=`<table><thead><tr><th>Lucro desejado<th class="n">Preço de venda<th class="n">Lucro por peça<th class="n hide-s">Markup sobre custo<th class="n hide-s">Arredondado</thead><tbody>${J([.1,.2,.3,.4,.5,.6,.7,.8].map(x=>{const v=precoPara(C,x),ar=Math.ceil(v/5)*5;
+  return isFinite(v)?`<tr class="cl" onclick="setPv(${ar},1)"><td>${P(x)}${Math.abs(x-m)<1e-9?' <span class="bg ok">padrão</span>':''}<td class="n"><b>${R(v)}</b><td class="n">${R(v*x)}<td class="n hide-s">${(C.tot?v/C.tot:0).toLocaleString('pt-BR',{maximumFractionDigits:2})}×<td class="n hide-s">${R(ar)}`:`<tr><td>${P(x)}<td colspan="4" class="mu">Impossível: taxas + lucro passam de 100%`}))}</tbody></table>`}
+window.setPv=(v,set)=>{PR().preco=+v||0;if(set)$('#pv').value=+v||'';sv();calcV()};
+function filesV(){const p=PR();
+  $('#mol').innerHTML=(p.moldes||[]).length?J(p.moldes.map((f,i)=>`<div class="fi"><span>📄 ${esc(f.nome)} <span class="st">${(f.tam/1048576).toFixed(1)} MB</span></span><button class="sm" onclick="molV(${i})">Ver</button>${dl?`<button class="sm" onclick="molB(${i})">Baixar</button>`:''}${assets?`<button class="sm" onclick="molD(this,${i})">Excluir</button>`:''}</div>`)):'<p class="mu">Nenhum molde enviado.</p>';
+  $('#vid').innerHTML=(p.videos||[]).length?J(p.videos.map((v,i)=>`<div class="fi"><span>▶ ${esc(v.t||v.url)}</span><a class="sm" href="${esc(v.url)}" target="_blank" rel="noopener">Abrir</a><button class="sm" onclick="vidD(${i})">Excluir</button></div>`)):'<p class="mu">Nenhum link salvo.</p>'}
+window.molUp=async inp=>{const fs=[...inp.files],st=$('#mst');for(const f of fs){if(!/pdf$/i.test(f.name)&&f.type!='application/pdf'){st.textContent=f.name+' não é PDF.';continue}
+  if(f.size>20*1048576){st.textContent=f.name+' passa de 20 MB.';continue}st.textContent='Enviando '+f.name+'…';
+  try{const r=await assets.upload(f,{type:'application/pdf'});const p=PR();(p.moldes=p.moldes||[]).push({id:r.id,nome:f.name,tam:r.sizeBytes});sv();st.textContent=f.name+' enviado.'}catch(e){st.textContent='Falhou: '+(e&&e.code||'erro')}}inp.value='';filesV()};
+window.molV=async i=>{const f=PR().moldes[i],r=await assets.get(f.id);if(!r){$('#mst')&&($('#mst').textContent='Arquivo não encontrado.');return}const u=URL.createObjectURL(new Blob([r.blob],{type:'application/pdf'}));window.open(u,'_blank')};
+window.molB=async i=>{const f=PR().moldes[i];try{const b=(await assets.get(f.id)).blob;await dl.save({filename:f.nome.replace(/\.pdf$/i,'')+'.pdf',data:b})}catch(e){if(e&&e.code&&e.code!='declined')$('#mst')&&($('#mst').textContent='Não foi possível baixar: '+e.code)}};
+window.molD=async(b,i)=>{if(!b.dataset.c){b.dataset.c=1;b.textContent='Confirmar';return}const f=PR().moldes.splice(i,1)[0];sv();filesV();try{await assets.delete(f.id)}catch(e){}};
+window.vidA=()=>{const u=$('#vu').value.trim(),t=$('#vt').value.trim();if(!/^https:\/\//i.test(u)){$('#vst').textContent='Cole um link que comece com https://';return}const p=PR();(p.videos=p.videos||[]).push({t,url:u});sv();$('#vu').value='';$('#vt').value='';$('#vst').textContent='';filesV()};
+window.vidD=i=>{PR().videos.splice(i,1);sv();filesV()};
+window.prodD=b=>{if(!b.dataset.c){b.dataset.c=1;b.textContent='Confirmar exclusão';return}const p=PR();if(assets)(p.moldes||[]).forEach(f=>assets.delete(f.id).catch(()=>{}));del('produtos',cur);cur=null;go()};
+
+/* ---------- Configurações ---------- */
+function cfgV(){const c=S.cfg,f=(l,k,v,h,st='0.01')=>`<label>${l}<input type="number" min="0" step="${st}" value="${esc(v)}" onchange="cfS('${k}',+this.value||0)"><span class="st">${h}</span></label>`;
+  $('#main').innerHTML=`<div class="top"><h1>Configurações</h1></div><div class="card"><h3>Como o preço é calculado</h3><p class="mu" style="margin-top:-6px">Custo da peça = materiais + horas × valor da hora + custos fixos rateados pelas horas. Depois o preço é ajustado para cobrir taxas e sobrar o lucro escolhido.</p><div class="fg">
+  ${f('Valor da sua hora (R$)','valorHora',c.valorHora,'O que você quer ganhar por hora de trabalho.')}
+  ${f('Custos fixos por mês (R$)','fixosMes',c.fixosMes,'Luz, internet, manutenção da máquina, MEI.')}
+  ${f('Horas de trabalho por mês','horasMes',c.horasMes,'Usado para dividir os custos fixos.','1')}
+  ${f('Taxa de venda (%)','taxa',c.taxa,'Cartão, maquininha ou marketplace. 0 se for Pix/dinheiro.','0.1')}
+  ${f('Imposto sobre a venda (%)','imposto',c.imposto,'Se for MEI, o imposto já está no valor fixo mensal: deixe 0.','0.1')}
+  ${f('Lucro padrão (%)','margem',Math.round(c.margem*100),'Usado no preço sugerido de cada produto.','1')}</div>
+  <p class="st">Valores iniciais são só ponto de partida. Os custos fixos por hora ficam em ${R(c.horasMes>0?c.fixosMes/c.horasMes:0)}.</p></div>
+  <div class="card"><h3>Unidades de medida</h3><p class="mu" style="margin-top:-6px">Cada unidade é convertida numa unidade base para comparar preços. Ex.: 1 cm = 0,01 m; 1 rolo = 50 m. Se mudar uma conversão, os custos são recalculados.</p>
+  <div class="tw"><table><thead><tr><th>Unidade<th>Equivale a<th>Unidade base<th class="n">Em uso<th></thead><tbody>${J(UL.map(u=>{const [b,f]=UN[u],uso=usoUn(u);return `<tr><td><b>${esc(u)}</b><td style="width:130px"><input type="number" min="0" step="any" value="${esc(f)}" data-u="${esc(u)}" onchange="unF(this.dataset.u,'f',this.value)" ${b==u?'disabled title="É a própria base"':''}><td style="width:150px"><select data-u="${esc(u)}" onchange="unF(this.dataset.u,'b',this.value)">${J([...new Set(UL.map(x=>UN[x][0]))].map(x=>`<option value="${esc(x)}" ${x==b?'selected':''}>${esc(x)}</option>`))}</select><td class="n">${uso||'-'}<td class="n"><button class="sm" data-u="${esc(u)}" onclick="unD(this)" ${uso?'disabled title="Em uso: troque nos preços e produtos antes"':''}>✕</button>`}))}</tbody></table></div>
+  <div class="fl" style="margin-top:12px"><input id="nu_n" placeholder="Nova unidade (ex.: rolo)"><input id="nu_f" type="number" min="0" step="any" placeholder="Equivale a (ex.: 50)"><select id="nu_b"><option value="">É uma unidade base nova</option>${J([...new Set(UL.map(x=>UN[x][0]))].map(x=>`<option value="${esc(x)}">${esc(x)}</option>`))}</select><button class="pb" onclick="unA()">Adicionar</button></div><p id="ust" class="st"></p><p class="st"><button class="sm" onclick="unR(this)">Voltar às unidades padrão</button></p></div>
+  <div class="card"><h3>Lucro não é o mesmo que markup</h3><p class="mu" style="margin:0">Lucro de 40% quer dizer que 40% do preço de venda sobra para você. Markup é por quanto o custo foi multiplicado. Uma peça de custo R$ 60 vendida a R$ 100 tem lucro de 40% e markup de 1,67×.</p></div>
+  <div class="card"><h3>Dados</h3><p class="mu" style="margin-top:-6px">Tudo fica salvo neste aparelho, inclusive os PDFs. O celular e o computador guardam dados separados: para passar de um para o outro, salve a cópia num e restaure no outro. Faça uma cópia de segurança de vez em quando e guarde num pen drive, no e-mail ou no Google Drive. </p><div class="fl">
+  ${temEx()?'<button onclick="exD(this)">Apagar dados de exemplo</button>':'<button onclick="exL()">Carregar dados de exemplo</button>'}<button class="pb" onclick="bak()">Salvar cópia de segurança</button><label class="fl" style="margin:0;flex:1 1 260px"><span style="align-self:center;flex:0 0 auto">Restaurar cópia:</span><input type="file" accept=".json,application/json" onchange="rest(this)"></label></div><p id="dst" class="st"></p></div>`}
+const usoUn=u=>Object.values(S.precos).filter(p=>p.un==u).length+Object.values(S.produtos).reduce((a,p)=>a+(p.itens||[]).filter(i=>i.un==u).length,0);
+const unSave=t=>{put('config','geral',{...S.cfg,un:t});setUN();cfgV()};
+window.unF=(u,k,v)=>{const t=JSON.parse(JSON.stringify(UN));if(k=='f'){if(!(+v>0))return cfgV();t[u][1]=+v}else{if(UL.some(x=>x!=u&&UN[x][0]==u)){$('#ust').textContent='Outras unidades usam "'+u+'" como base. Mude essas primeiro.';return cfgV()}t[u]=[v,v==u?1:t[u][1]]}unSave(t)};
+window.unA=()=>{const n=$('#nu_n').value.trim(),f=+$('#nu_f').value,b=$('#nu_b').value;if(!n){$('#ust').textContent='Dê um nome para a unidade.';return}if(UN[n]){$('#ust').textContent='Essa unidade já existe.';return}if(b&&!(f>0)){$('#ust').textContent='Diga a quanto ela equivale.';return}const t=JSON.parse(JSON.stringify(UN));t[n]=b?[b,f]:[n,1];unSave(t)};
+window.unD=b=>{const u=b.dataset.u;if(UL.some(x=>x!=u&&UN[x][0]==u)){$('#ust').textContent='Outras unidades usam "'+u+'" como base. Exclua ou mude essas primeiro.';return}if(!b.dataset.c){b.dataset.c=1;b.textContent='Confirmar';return}const t=JSON.parse(JSON.stringify(UN));delete t[u];unSave(t)};
+window.unR=b=>{if(!b.dataset.c){b.dataset.c=1;b.textContent='Clique de novo para confirmar';return}const c={...S.cfg};delete c.un;put('config','geral',c);setUN();cfgV()};
+window.cfS=(k,v)=>{const c={...S.cfg,[k]:k=='margem'?v/100:v};put('config','geral',c);cfgV()};
+const b64=b=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.readAsDataURL(b)});
+window.bak=async()=>{$('#dst').textContent='Preparando…';const files={};for(const p of Object.values(S.produtos))for(const f of p.moldes||[]){const r=await assets.get(f.id);if(r)files[f.id]={nome:r.nome,b64:await b64(r.blob)}}
+  await dl.save({filename:'atelie-copia-'+hoje()+'.json',data:JSON.stringify({app:'atelie',versao:1,S,files})});$('#dst').textContent='Cópia salva na pasta Downloads (atelie-copia-'+dmy(hoje()).replace(/\//g,'-')+').'};
+window.rest=async inp=>{const f=inp.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(o.app!='atelie'||!o.S)throw 0;
+  for(const [id,x] of Object.entries(o.files||{})){const bin=Uint8Array.from(atob(x.b64),c=>c.charCodeAt(0));await tx('files','readwrite',st=>st.put({blob:new Blob([bin],{type:'application/pdf'}),nome:x.nome},id))}
+  S={precos:o.S.precos||{},produtos:o.S.produtos||{},cfg:{...CFG0,...o.S.cfg}};saveLocal();$('#dst').textContent='Cópia restaurada.';go()}catch(e){$('#dst').textContent='Este arquivo não é uma cópia do Ateliê.'}inp.value=''};
+window.exD=b=>{if(!b.dataset.c){b.dataset.c=1;b.textContent='Clique de novo para confirmar';return}
+  Object.entries(S.precos).forEach(([id,p])=>p.ex&&del('precos',id));Object.entries(S.produtos).forEach(([id,p])=>p.ex&&del('produtos',id));cfgV()};
+window.exL=()=>{const d=hoje(),A='Armarinho Centro',B='Tecidos Bela Vista',C='Loja online',pr=[
+  [A,'Tecido tricoline estampado',1,'m',32.9],[B,'Tecido tricoline estampado',1,'m',27.5],[C,'Tecido tricoline estampado',3,'m',89.9],
+  [A,'Manta acrílica',1,'m',14],[B,'Manta acrílica',1,'m',12.9],[A,'Zíper nylon 20 cm',1,'un',2.5],[C,'Zíper nylon 20 cm',10,'un',18],
+  [A,'Linha de bordar (meada)',1,'meada',3.2],[C,'Linha de bordar (meada)',12,'meada',30],[A,'Viés',10,'m',9.9],[B,'Viés',10,'m',11.5],
+  [B,'Toalha de rosto para bordar',1,'un',18.9],[A,'Toalha de rosto para bordar',1,'un',21],[A,'Bastidor 20 cm',1,'un',9.5],[C,'Bastidor 20 cm',5,'un',38],[B,'Tecido linho para bordar',1,'m',45]];
+  pr.forEach(([loja,material,qtd,un,preco])=>put('precos',uid(),{loja,material,qtd,un,preco,data:d,obs:'',ex:true}));
+  [['Necessaire média','Necessaire',2.5,[['Tecido tricoline estampado',50,'cm',B],['Manta acrílica',40,'cm',B],['Zíper nylon 20 cm',1,'un',A],['Viés',1.2,'m',B]]],
+   ['Toalha de rosto bordada','Toalha',3,[['Toalha de rosto para bordar',1,'un',B],['Linha de bordar (meada)',2,'meada',A]]],
+   ['Bastidor decorativo floral','Bastidor',4,[['Bastidor 20 cm',1,'un',A],['Tecido linho para bordar',30,'cm',B],['Linha de bordar (meada)',5,'meada',C]]]]
+  .forEach(([nome,cat,horas,its])=>put('produtos',uid(),{nome,cat,horas,itens:its.map(([material,qtd,un,loja])=>({material,qtd,un,loja})),moldes:[],videos:[],obs:'',preco:0,ex:true}));go()};
+
+/* ---------- início ---------- */
+(async()=>{try{const v=await tx('kv','readonly',o=>o.get('estado'));if(v&&v.precos)S={precos:v.precos,produtos:v.produtos||{},cfg:{...CFG0,...v.cfg}};else{loadLocal();if(!Object.keys(S.precos).length&&!Object.keys(S.produtos).length&&!localStorage.getItem('atelie_iniciado')){try{localStorage.setItem('atelie_iniciado','1')}catch(e){}exL();view='prod'}}}catch(e){loadLocal()}
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}toast('Salvo neste aparelho');go()})();
+}
+</script>
+<script>if('serviceWorker' in navigator&&(location.protocol=='https:'||location.hostname=='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body></html>
